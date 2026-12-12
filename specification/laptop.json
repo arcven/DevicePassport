@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "1.0",
+  "reportId": "d3c1b541-d211-42bc-b773-28c0f950b6b0",
+  "device": {
+    "category": "Laptop",
+    "manufacturer": "Example",
+    "model": "Notebook 14"
+  },
+  "inspectedAt": "2026-01-10T12:00:00.000Z",
+  "appVersion": "1.0.0",
+  "tests": [
+    {
+      "id": "display",
+      "version": "1.0",
+      "timestamp": "2026-01-10T12:00:00.000Z",
+      "source": "Manually confirmed",
+      "result": "Passed",
+      "measurements": [
+        {
+          "name": "Patterns reviewed",
+          "value": "Red, Green, Blue, White, Black",
+          "unit": ""
+        },
+        {
+          "name": "Visible defects",
+          "value": "None seen",
+          "unit": ""
+        }
+      ],
+      "notes": "",
+      "method": "Inspect solid colors and shading by eye. Sample browser frame intervals.",
+      "limitations": "Frames are browser rendering estimates. Only a person can confirm visible defects."
+    },
+    {
+      "id": "keyboard",
+      "version": "1.0",
+      "timestamp": "2026-01-10T12:00:00.000Z",
+      "source": "Browser observed",
+      "result": "Passed",
+      "measurements": [
+        {
+          "name": "Distinct keys",
+          "value": 71,
+          "unit": ""
+        },
+        {
+          "name": "Peak simultaneous",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "notes": "",
+      "method": "Press keys while the keyboard panel is focused. Try combinations and holds.",
+      "limitations": "System shortcuts, reserved keys and hardware rollover can hide presses. Repeats may come from the OS."
+    },
+    {
+      "id": "pointer",
+      "version": "1.0",
+      "timestamp": "2026-01-10T12:00:00.000Z",
+      "source": "Browser observed",
+      "result": "Not tested",
+      "measurements": [],
+      "notes": "",
+      "method": "Move, click, drag and scroll inside the test pad.",
+      "limitations": "Event counts reflect browser delivery, not hardware polling rate or latency."
+    },
+    {
+      "id": "touch",
+      "version": "1.0",
+      "timestamp": "2026-01-10T12:00:00.000Z",
+      "source": "Browser observed",
+      "result": "Not tested",
+      "measurements": [],
+      "notes": "",
+      "method": "Sweep the grid with your fingers. Try multiple contacts.",
+      "limitations": "Only touched cells were observed. Edge gestures may be intercepted by the OS."
+    },
+    {
+      "id": "camera",
+      "version": "1.0",
+      "timestamp": "2026-01-10T12:00:00.000Z",
+      "source": "Manually confirmed",
+      "result": "Not tested",
+      "measurements": [],
+      "notes": "",
+      "method": "Start the preview and check focus, clarity and color in steady light.",
+      "limitations": "A stream alone cannot verify image quality or rule out physical damage."
+    },
+    {
+      "id": "microphone",
+      "version": "1.0",
+      "timestamp": "2026-01-10T12:00:00.000Z",
+      "source": "Browser observed",
+      "result": "Not tested",
+      "measurements": [],
+      "notes": "",
+      "method": "Allow microphone access, speak for a few seconds, then pause. Watch for a changing signal.",
+      "limitations": "Web Audio levels are relative to digital full scale. Processing may mask noise or clipping."
+    },
+    {
+      "id": "speakers",
+      "version": "1.0",
+      "timestamp": "2026-01-10T12:00:00.000Z",
+      "source": "Manually confirmed",
+      "result": "Not tested",
+      "measurements": [],
+      "notes": "",
+      "method": "Set a low device volume and listen to each channel and both together.",
+      "limitations": "Playback does not prove audibility. Routing and mono settings can affect separation."
+    },
+    {
+      "id": "system",
+      "version": "1.0",
+      "timestamp": "2026-01-10T12:00:00.000Z",
+      "source": "Browser observed",
+      "result": "Not tested",
+      "measurements": [],
+      "notes": "",
+      "method": "Review values exposed by this browser. Confirm they match what you expect.",
+      "limitations": "Browser privacy controls may change these estimates. Memory is approximate and processor count is logical."
+    },
+    {
+      "id": "battery",
+      "version": "1.0",
+      "timestamp": "2026-01-10T12:00:00.000Z",
+      "source": "Browser observed",
+      "result": "Unsupported",
+      "measurements": [],
+      "notes": "",
+      "method": "Read the current charge and power state from the Battery Status API.",
+      "limitations": "Charge percentage does not measure capacity or battery health."
+    },
+    {
+      "id": "capacity",
+      "version": "1.0",
+      "timestamp": "2026-01-10T12:00:00.000Z",
+      "source": "Imported diagnostic report",
+      "result": "Passed",
+      "measurements": [
+        {
+          "name": "Design capacity",
+          "value": 50000,
+          "unit": "mWh"
+        },
+        {
+          "name": "Full-charge capacity",
+          "value": 45000,
+          "unit": "mWh"
+        },
+        {
+          "name": "Capacity ratio",
+          "value": 90,
+          "unit": "%"
+        }
+      ],
+      "notes": "",
+      "method": "Import an English Windows battery report. Compare full-charge and design capacity.",
+      "limitations": "User-provided files can be edited. Capacity is an estimate for the first listed battery."
+    },
+    {
+      "id": "storage",
+      "version": "1.0",
+      "timestamp": "2026-01-10T12:00:00.000Z",
+      "source": "Imported diagnostic report",
+      "result": "Not tested",
+      "measurements": [],
+      "notes": "",
+      "method": "Import a smartctl JSON file and inspect its reported SMART readings.",
+      "limitations": "User-provided files can be edited. The browser cannot query SMART directly or predict failures."
+    },
+    {
+      "id": "physical",
+      "version": "1.0",
+      "timestamp": "2026-01-10T12:00:00.000Z",
+      "source": "Manually confirmed",
+      "result": "Potential issue",
+      "measurements": [
+        {
+          "name": "Surface scratches",
+          "value": "Concern",
+          "unit": ""
+        }
+      ],
+      "notes": "Light scratches on the outer case.",
+      "method": "Check the exterior and included items. Record visible issues and known repairs.",
+      "limitations": "External observations only. Do not open the device, attempt repairs or handle damaged batteries."
+    }
+  ],
+  "limitations": "Findings apply only to the checks performed. No device identity, ownership or future reliability is verified.",
+  "sample": true,
+  "checksum": "40f797e84243fbc90095f0a0da3db2999cdfcedf849cc40823fc93d2bafe9910"
+}

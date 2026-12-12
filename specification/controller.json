@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0",
+  "reportId": "d3c1b541-d211-42bc-b773-28c0f950b6b1",
+  "device": {
+    "category": "Gaming controller",
+    "manufacturer": "Example",
+    "model": "Pad S"
+  },
+  "inspectedAt": "2026-01-10T12:00:00.000Z",
+  "appVersion": "1.0.0",
+  "tests": [
+    {
+      "id": "gamepad",
+      "version": "1.0",
+      "timestamp": "2026-01-10T12:00:00.000Z",
+      "source": "Browser observed",
+      "result": "Passed",
+      "measurements": [
+        {
+          "name": "Mapping",
+          "value": "standard",
+          "unit": ""
+        },
+        {
+          "name": "Axis 0 range",
+          "value": "-1 to 1",
+          "unit": ""
+        }
+      ],
+      "notes": "",
+      "method": "Connect one controller, press a button, move both sticks and squeeze each trigger. Release sticks before sampling idle.",
+      "limitations": "Browser mappings and dead zones affect values. A brief idle sample cannot certify drift."
+    },
+    {
+      "id": "physical",
+      "version": "1.0",
+      "timestamp": "2026-01-10T12:00:00.000Z",
+      "source": "Manually confirmed",
+      "result": "Potential issue",
+      "measurements": [
+        {
+          "name": "Surface scratches",
+          "value": "Concern",
+          "unit": ""
+        }
+      ],
+      "notes": "Light scratches on the outer case.",
+      "method": "Check the exterior and included items. Record visible issues and known repairs.",
+      "limitations": "External observations only. Do not open the device, attempt repairs or handle damaged batteries."
+    }
+  ],
+  "limitations": "Findings apply only to the checks performed. No device identity, ownership or future reliability is verified.",
+  "sample": true,
+  "checksum": "8a210fcce81b6d745182e7bae35008003d4e14cda46ef6700881a025fccdb7e5"
+}
