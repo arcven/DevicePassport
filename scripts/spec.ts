@@ -50,6 +50,8 @@ for (const [i, category] of (['Laptop', 'Gaming controller'] as const).entries()
       measurements: [m('Mapping', 'standard'), m('Axis 0 range', '-1 to 1')],
     }
   const p = await generate(d, true)
+  // Keep the published 1.0 example vectors identical across application releases.
+  p.appVersion = '1.0.0'
   p.inspectedAt = time
   p.reportId = 'd3c1b541-d211-42bc-b773-28c0f950b6b' + i
   p.tests.forEach((t) => (t.timestamp = time))

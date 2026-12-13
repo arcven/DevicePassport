@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { categories, ids, plans, results, sources, catalog, type Id } from './catalog'
-export const version = '1.0.0'
+export const version = '1.1.0'
 export const schemaVersion = '1.0' as const
 const iso = z.iso.datetime()
 const checksum = z.string().regex(/^[a-f0-9]{64}$/)

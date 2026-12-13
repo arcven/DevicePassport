@@ -152,8 +152,9 @@ export function Docs() {
         <p>
           Version 1.0 accepts JSON up to 1 MiB. Each test has an ID, version, timestamp, source, result,
           observations with units, method, limitations and notes. Unrecognized schema versions are
-          rejected. Scan a QR with your device and paste the text in Open a passport to read its limited
-          summary.
+          rejected. Choose Report card to preview a PNG. You can hide the device name, selected readings
+          and QR code. Open a passport accepts a PNG with a QR summary or pasted QR text. For individual
+          results and comparison, open the JSON file.
         </p>
         <p>
           For SHA-256, omit the checksum field. Sort object keys recursively by UTF-16 code units,

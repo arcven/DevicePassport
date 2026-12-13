@@ -42,32 +42,28 @@ test('laptop → imports → JSON and QR → independent buyer → comparison', 
   await expect(page.locator('.metrics')).toContainText('Left')
   await record(page)
   await page.locator('a.test-row').filter({ hasText: 'Battery report' }).click()
-  await page
-    .locator('input[type=file]')
-    .setInputFiles({
-      name: 'test.html',
-      mimeType: 'text/html',
-      buffer: Buffer.from(
-        '<script>document.title="INJECTED"</script><table><tr><td>DESIGN CAPACITY</td><td>40,000 mWh</td></tr><tr><td>FULL CHARGE CAPACITY</td><td>34,000 mWh</td></tr></table>',
-      ),
-    })
+  await page.locator('input[type=file]').setInputFiles({
+    name: 'test.html',
+    mimeType: 'text/html',
+    buffer: Buffer.from(
+      '<script>document.title="INJECTED"</script><table><tr><td>DESIGN CAPACITY</td><td>40,000 mWh</td></tr><tr><td>FULL CHARGE CAPACITY</td><td>34,000 mWh</td></tr></table>',
+    ),
+  })
   await expect(page.getByText('85 %')).toBeVisible()
   await expect(page).not.toHaveTitle('INJECTED')
   await record(page)
   await page.locator('a.test-row').filter({ hasText: 'Storage report' }).click()
-  await page
-    .locator('input[type=file]')
-    .setInputFiles({
-      name: 'smart.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(
-        JSON.stringify({
-          smartctl: { version: [7, 3] },
-          smart_status: { passed: true },
-          serial_number: 'EXCLUDE_ME',
-        }),
-      ),
-    })
+  await page.locator('input[type=file]').setInputFiles({
+    name: 'smart.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(
+      JSON.stringify({
+        smartctl: { version: [7, 3] },
+        smart_status: { passed: true },
+        serial_number: 'EXCLUDE_ME',
+      }),
+    ),
+  })
   await expect(page.getByText('SMART status')).toBeVisible()
   await record(page)
   await page.locator('a.test-row').filter({ hasText: 'Physical condition' }).click()

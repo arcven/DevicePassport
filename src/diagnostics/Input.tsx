@@ -47,8 +47,9 @@ export function Keyboard({ emit }: Probe) {
     repeats: 0,
   })
   function key(e: KeyboardEvent, pressed: boolean) {
-    if (e.code === 'Tab' || e.code === 'Escape') return
-    if (!e.ctrlKey && !e.metaKey && !e.altKey) e.preventDefault()
+    if (!e.code || e.code === 'Unidentified') return
+    if (e.code !== 'Tab' && e.code !== 'Escape' && !e.ctrlKey && !e.metaKey && !e.altKey)
+      e.preventDefault()
     const held = new Set(down),
       tested = new Set(seen)
     if (pressed) {
@@ -73,6 +74,7 @@ export function Keyboard({ emit }: Probe) {
       tested.size > 0,
     )
   }
+  const extra = [...seen].filter((code) => !rows.some((row) => row.split(' ').includes(code)))
   return (
     <>
       <label>
@@ -91,8 +93,8 @@ export function Keyboard({ emit }: Probe) {
         </select>
       </label>
       <p>
-        Click or focus the keyboard below to start. Tab leaves the panel. Tab and Escape stay available
-        for navigation. Only key codes are counted, without their order.
+        Click the keyboard below to start. Held keys fill in and tested keys keep an outline. Tab moves
+        focus away. Only key codes are counted, without their order.
       </p>
       <div
         tabIndex={0}
@@ -102,7 +104,17 @@ export function Keyboard({ emit }: Probe) {
         onKeyDown={(e) => key(e, true)}
         onKeyUp={(e) => key(e, false)}
         onBlur={() => set((s) => ({ ...s, down: new Set() }))}
+        onClick={(e) => e.currentTarget.focus()}
       >
+        {extra.length > 0 && (
+          <div className="buttons">
+            {extra.map((code) => (
+              <kbd key={code} className={down.has(code) ? 'held' : 'seen'}>
+                {code}
+              </kbd>
+            ))}
+          </div>
+        )}
         {rows.map((row) => (
           <div key={row}>
             {row.split(' ').map((code) => (

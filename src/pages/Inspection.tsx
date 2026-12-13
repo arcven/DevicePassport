@@ -92,6 +92,7 @@ export function Overview({
 }) {
   const { device, findings, previous } = draft
   const tests = plans[device.category].map((id) => findings[id] ?? blank(id))
+  const next = plans[device.category].find((id) => !findings[id])
   const [error, say] = useState(''),
     [busy, set] = useState(false)
   async function make() {
@@ -148,6 +149,13 @@ export function Overview({
         </div>
         <aside className="panel stack">
           <Coverage tests={tests} />
+          {next && (
+            <a className="button" href={'#/inspection/' + draft.id + '/' + next}>
+              {Object.keys(findings).length ? 'Continue with ' : 'Start with '}
+              {catalog[next].name}
+              <ArrowRight />
+            </a>
+          )}
           <label>
             Repair notes (optional)
             <textarea

@@ -94,7 +94,18 @@ export function DiagnosticFile({ battery, emit }: Probe & { battery: boolean }) 
       const text = await readFile(file)
       const result = battery ? batteryReport(text) : storageReport(text)
       set(result)
-      emit(result, !result.some((x) => x.name === 'SMART status' && x.value === 'Failed'))
+      const warning = result.some(
+        (x) =>
+          (x.name === 'SMART status' && x.value === 'Failed') ||
+          (x.name === 'Critical warning' && Number(x.value) > 0),
+      )
+      emit(
+        result,
+        !warning,
+        warning
+          ? 'The drive reports a SMART failure or critical warning. Review it before recording an issue or failure.'
+          : '',
+      )
     } catch {
       say(
         'Cannot read this report. Check the format and 4 MiB limit. ' +

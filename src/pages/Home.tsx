@@ -132,7 +132,7 @@ export function Home() {
                 <div>
                   <h3>Share a passport</h3>
                   <p>
-                    Review your findings, then save the full JSON report, print a PDF or share a short QR
+                    Save a picture of your report card, download the full JSON, print a PDF or share a QR
                     summary.
                   </p>
                 </div>

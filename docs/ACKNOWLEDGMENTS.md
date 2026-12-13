@@ -6,4 +6,6 @@ Hardware tests, keyboard maps, display patterns, Gamepad API plots and used-devi
 
 The lockfile’s runtime dependencies and distributed notices were reviewed for this release. React, React DOM, scheduler, QRCode and Zod use MIT terms. Lucide React includes ISC terms and the Feather license. Inter and IBM Plex Mono are bundled through Fontsource under SIL OFL 1.1. Runtime transitive packages are covered by MIT or ISC licenses. The [distributed notices](../public/THIRD-PARTY-NOTICES.txt) include full texts from installed runtime packages, including packages only used by command-line entry points. The build and test toolchain is separate from the deployed site.
 
+The optional PNG reader uses jsQR 1.4.0 under Apache License 2.0. Its license is included in the distributed notices. The module loads locally when a PNG is opened.
+
 Update notices when the dependency graph changes. Check that any new license allows static redistribution before release.

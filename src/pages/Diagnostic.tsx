@@ -9,6 +9,21 @@ import { Controller } from '../diagnostics/Gamepad'
 import { Media, Speakers } from '../diagnostics/Media'
 import { Metrics, type Probe } from '../diagnostics/shared'
 import { Badge, TestIcon } from '../components/Common'
+const guidance: Record<Id, string> = {
+  display: 'Select a pattern, check the screen, then choose “None seen” only if it is clear.',
+  keyboard: 'Focus the keyboard panel and try your keys.',
+  pointer: 'Move or click a mouse or touchpad in the test area.',
+  touch: 'Use a finger on the grid. Choose Unsupported if your screen has no touch input.',
+  camera: 'Start the camera and confirm that the preview is clear.',
+  microphone: 'Start the microphone and speak until the level changes.',
+  speakers: 'Play all three tones and confirm each one you hear correctly.',
+  gamepad: 'Press a controller button or move a stick. Finish any idle sample first.',
+  system: 'Review the browser readings.',
+  battery: 'Wait for the browser to report the charge level.',
+  capacity: 'Select a supported Windows battery report.',
+  storage: 'Select a supported smartctl JSON file.',
+  physical: 'Review each item. Passing requires OK or Not applicable for each, with at least one OK.',
+}
 export function Diagnostic({
   draft,
   id,
@@ -133,9 +148,7 @@ export function Diagnostic({
             ))}
           </div>
           {!ready && (
-            <small>
-              Complete the check to enable Passed. If you can’t perform it, choose Unsupported or skip.
-            </small>
+            <small>{blocked ? 'You can retry, choose Unsupported or skip.' : guidance[id]}</small>
           )}
           <label>
             Observation (optional)

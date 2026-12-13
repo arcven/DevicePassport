@@ -13,9 +13,17 @@ Run a guided inspection of a used laptop, desktop, smartphone, tablet, monitor o
 1. Choose **Inspect my device**, select a category and start. Manufacturer and model are optional. Omit serial numbers, contact details and other identifying information.
 2. Open individual checks. Interact with the test, choose a finding, add observations and save. Choose Unsupported when an API is missing or Skip check to leave a component untested. Completed checks and saved drafts remain in this browser.
 3. Under Laptop, use **Battery report** or **Storage report** for local imports. See the [format guide](docs/IMPORTS.md).
-4. Generate a passport. Expand findings and review the privacy preview before downloading JSON, printing to PDF or generating a QR summary.
+4. Generate a passport. Choose **Report card** to preview and download a picture, or **Review & export** for JSON, PDF and QR options.
 5. On the buyer’s browser, use **Open a passport** to read the JSON, then **Reinspect device**. Repeat checks and generate a second report to compare. You can also compare two existing JSON files. A QR summary alone does not contain test details.
 6. Use **History** to resume, delete individual entries or clear everything. A reinspection draft contains a copy of its reference report. Clear all history to remove every local copy.
+
+## Picture reports
+
+Open a saved passport from **History** or import a JSON file. Choose **Report card** and review the picture. You can hide the device name, selected numeric readings or QR summary. Free-text observations, repair notes, raw diagnostic files and key lists are excluded. The report ID and a shortened checksum remain visible.
+
+Use **Download PNG** to save the 1,620-pixel-wide card. Its height adapts to the checklist. Where supported, use **Copy picture** or **Share picture**. Rendering happens in this browser. Sharing opens the system share sheet only when you request it.
+
+**Open a passport** can read the QR summary in an original PNG card or standalone QR image up to 6 MiB, 4,096 pixels per side and 8 megapixels. The code carries counts and a digest. It cannot verify the surrounding image or supply detailed evidence. Keep the JSON file for comparisons. A card without a QR is a view-only picture.
 
 ## Development
 

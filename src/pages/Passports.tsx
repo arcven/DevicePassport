@@ -2,6 +2,7 @@ import { useState } from 'react'
 import {
   ArrowLeft,
   Download,
+  ImageDown,
   FileJson,
   FolderOpen,
   GitCompareArrows,
@@ -23,16 +24,32 @@ import {
   type Finding,
 } from '../reports/passport'
 import { readFile } from '../parsers/diagnostics'
+import { readPicture } from '../parsers/picture'
 import { Badge, Coverage, TestIcon, Brand } from '../components/Common'
 import { Metrics } from '../diagnostics/shared'
+import { ReportCard } from '../components/ReportCard'
 const date = (time: string) => new Date(time).toLocaleString()
-export function ImportFile({ open, category }: { open: (p: Passport) => void; category?: string }) {
+type Summary = ReturnType<typeof readSummary>
+export function ImportFile({
+  open,
+  category,
+  onPicture,
+}: {
+  open: (p: Passport) => void
+  category?: string
+  onPicture?: (s?: Summary) => void
+}) {
   const [error, say] = useState(''),
     [busy, set] = useState(false)
   async function load(file: File) {
     say('')
     set(true)
     try {
+      onPicture?.()
+      if (onPicture && (file.type === 'image/png' || /\.png$/i.test(file.name))) {
+        onPicture(await readPicture(file))
+        return
+      }
       const data = await readPassport(await readFile(file, maxBytes))
       if (category && data.device.category !== category)
         throw Error('Select a ' + category + ' passport to compare.')
@@ -47,11 +64,11 @@ export function ImportFile({ open, category }: { open: (p: Passport) => void; ca
     <>
       <label className="picker">
         <FolderOpen />
-        {busy ? 'Checking file…' : 'Choose passport JSON'}
+        {busy ? 'Checking file…' : onPicture ? 'Choose JSON or PNG' : 'Choose passport JSON'}
         <input
           type="file"
           disabled={busy}
-          accept=".json,application/json"
+          accept={onPicture ? '.json,application/json,.png,image/png' : '.json,application/json'}
           onChange={(e) => {
             const file = e.target.files?.[0]
             if (file) void load(file)
@@ -77,15 +94,25 @@ export function Open({ open }: { open: (p: Passport) => void }) {
       <h1>Open a passport</h1>
       <p className="intro">Review findings, repeat the inspection or compare two reports.</p>
       <section className="panel stack">
-        <h3>DevicePassport JSON</h3>
-        <p>Open a file up to 1 MiB. Valid passports are saved in this browser’s local history.</p>
-        <ImportFile open={open} />
+        <h3>Passport or report card</h3>
+        <p>
+          Open a full JSON report (up to 1 MiB) or read the QR summary in a PNG (up to 6 MiB). Only full
+          reports are saved in local history.
+        </p>
+        <ImportFile
+          open={open}
+          onPicture={(s) => {
+            set('')
+            show(s)
+            say('')
+          }}
+        />
         <a className="accent" href="#/sample">
           View sample passport <ArrowRight />
         </a>
       </section>
       <details className="panel">
-        <summary>Read a QR summary</summary>
+        <summary>Paste QR text</summary>
         <p>
           Paste the text from a scanned DevicePassport code. For a full verification or reinspection,
           open the original JSON.
@@ -103,7 +130,7 @@ export function Open({ open }: { open: (p: Passport) => void }) {
         <button
           onClick={() => {
             try {
-              show(readSummary(text))
+              show(readSummary(text.trim()))
               say('')
             } catch {
               show(undefined)
@@ -114,26 +141,31 @@ export function Open({ open }: { open: (p: Passport) => void }) {
           Read summary
         </button>
         {error && <p role="alert">{error}</p>}
-        {summary && (
-          <div className="stack">
-            <h3>
-              {summary.sample ? 'Sample · ' : ''}
-              {summary.category} · Unverified summary
-            </h3>
-            <small>{date(summary.date)}</small>
-            {results.map((r, i) => (
-              <div key={r}>
-                {summary.counts[i]} {r}
-              </div>
-            ))}
-            <code>{summary.sha256}</code>
-          </div>
-        )}
       </details>
+      {summary && (
+        <section className="panel stack" aria-live="polite">
+          <h3>
+            {summary.sample ? 'Sample · ' : ''}
+            {summary.category} · Unverified summary
+          </h3>
+          <small>{date(summary.date)}</small>
+          {results.map((r, i) => (
+            <div key={r}>
+              {summary.counts[i]} {r}
+            </div>
+          ))}
+          <small>Report ID · {summary.id}</small>
+          <code>{summary.sha256}</code>
+          <p>
+            This summary comes from the QR code. It cannot verify the surrounding image. Open the
+            original JSON to inspect the evidence or repeat the checks.
+          </p>
+        </section>
+      )}
     </main>
   )
 }
-function Sharing({ p }: { p: Passport }) {
+function Sharing({ p, card }: { p: Passport; card: () => void }) {
   const [review, set] = useState(false),
     [qr, show] = useState(''),
     [error, say] = useState('')
@@ -191,6 +223,9 @@ function Sharing({ p }: { p: Passport }) {
               <Download />
               Download JSON
             </button>
+            <button onClick={card}>
+              <ImageDown /> Save as picture
+            </button>
             <button onClick={() => window.print()}>
               <Printer />
               Print / PDF
@@ -208,7 +243,7 @@ function Sharing({ p }: { p: Passport }) {
           {qr && (
             <div className="qr">
               <img src={qr} alt="DevicePassport QR summary" />
-              <a className="accent" download={filename + '.png'} href={qr}>
+              <a className="accent" download={filename + '-qr.png'} href={qr}>
                 Save QR image <Download />
               </a>
               <details>
@@ -246,8 +281,10 @@ export function Viewer({
   all: Passport[]
   pair: (current: Passport) => void
 }) {
+  const [cardOpen, setCardOpen] = useState(false)
   return (
     <main className="wrap page report">
+      {cardOpen && <ReportCard p={p} close={() => setCardOpen(false)} />}
       <a href="#/history" className="back no-print">
         <ArrowLeft />
         Local history
@@ -265,16 +302,21 @@ export function Viewer({
             {date(p.inspectedAt)} · Schema {p.schemaVersion} · App {p.appVersion}
           </p>
         </div>
-        <button className="primary no-print" onClick={repeat}>
-          <Repeat2 />
-          Reinspect device
-        </button>
+        <div className="actions report-tools no-print">
+          <button className="primary" onClick={() => setCardOpen(true)}>
+            <ImageDown /> Report card
+          </button>
+          <button onClick={repeat}>
+            <Repeat2 />
+            Reinspect device
+          </button>
+        </div>
       </div>
       {p.sample && <p className="warning">Sample passport · Fictional data for demonstration only.</p>}
       <div className="panel">
         <Coverage tests={p.tests} />
       </div>
-      <Sharing p={p} />
+      <Sharing p={p} card={() => setCardOpen(true)} />
       <details className="panel no-print">
         <summary>
           <GitCompareArrows /> Compare with another passport
